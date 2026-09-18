@@ -46,38 +46,38 @@ and the IP addresses.
 
 ```
 server:
-	local-zone: "." refuse
-	local-zone: "mail-test.<base-domain>" transparent
-	local-zone: "test-ns-signed.<base-domain>" transparent
-	local-zone: "test-ns6-signed.<base-domain>" transparent
-	interface: 0.0.0.0
-	access-control: 0.0.0.0/0 allow_setrd
-	module-config: "internetnl iterator"
+    local-zone: "." refuse
+    local-zone: "mail-test.<base-domain>" transparent
+    local-zone: "test-ns-signed.<base-domain>" transparent
+    local-zone: "test-ns6-signed.<base-domain>" transparent
+    interface: 0.0.0.0
+    access-control: 0.0.0.0/0 allow_setrd
+    module-config: "internetnl iterator"
 
 auth-zone:
-	name: "mail-test.<base-domain>"
-	zonefile: "mail-test.zone"
-	fallback-enabled: no
-	for-upstream: yes
-	for-downstream: no
+    name: "mail-test.<base-domain>"
+    zonefile: "mail-test.zone"
+    fallback-enabled: no
+    for-upstream: yes
+    for-downstream: no
 
 auth-zone:
-	name: "test-ns-signed.<base-domain>"
-	zonefile: "test-ns-signed.zone.signed"
-	fallback-enabled: no
-	for-upstream: yes
-	for-downstream: no
+    name: "test-ns-signed.<base-domain>"
+    zonefile: "test-ns-signed.zone.signed"
+    fallback-enabled: no
+    for-upstream: yes
+    for-downstream: no
 
 auth-zone:
-	name: "test-ns6-signed.<base-domain>"
-	zonefile: "test-ns6-signed.zone.signed"
-	fallback-enabled: no
-	for-upstream: yes
-	for-downstream: no
+    name: "test-ns6-signed.<base-domain>"
+    zonefile: "test-ns6-signed.zone.signed"
+    fallback-enabled: no
+    for-upstream: yes
+    for-downstream: no
 cachedb:
-	redis-server-host: 127.0.0.1
-	redis-server-port: 6379
-	redis-timeout: 1000
+    redis-server-host: 127.0.0.1
+    redis-server-port: 6379
+    redis-timeout: 1000
 ```
 ## zone signing
 The `test-ns-signed` and `test-ns6-signed` zones must be signed.
@@ -101,7 +101,7 @@ Make the bogus wildcard records bogus by deleting RRSIGs:
 After signing the zones need to be reloaded by Unbound:
  - `~/usr/local/sbin/unbound-control auth_zone_reload test-ns-signed.internet.nl.`
  - `~/usr/local/sbin/unbound-control auth_zone_reload test-ns6-signed.internet.nl.A`
- 
+
 
 Signing (and making the bogus records bogus) must be done periodically to
 prevent signatures from going to expire! It is recommendable to make a simple
@@ -132,8 +132,8 @@ For queries for the connection test the address of the resolver contacting us
 will be logged.
 
 Connection test queries are a subdomain of:
- - `conn`.`test-ns-signed`.`<base-domain>` 
- - `bogus`.`conn`.`test-ns-signed`.`<base-domain>` 
+ - `conn`.`test-ns-signed`.`<base-domain>`
+ - `bogus`.`conn`.`test-ns-signed`.`<base-domain>`
  - `conn`.`test-ns6-signed`.`<base-domain>`
  - `bogus`.`conn`.`test-ns6-signed`.`<base-domain>`
 
